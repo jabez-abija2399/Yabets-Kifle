@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yabets Kifle, web developer in Addis Ababa</title>
+<meta name="description" content="Frontend and full-stack developer in Addis Ababa. Walk through a building where each floor is a live product: HarifMoments, Gojoline, Afridea and Munich Tech Expo.">
+<meta name="theme-color" content="#a9cfe6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yabets Kifle, web developer in Addis Ababa">
+<meta property="og:description" content="Four live products, one on each floor. The next floor is open.">
+<meta property="og:image" content="/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/src/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<div class="sky" aria-hidden="true"><div class="dusk"></div></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="plate" href="#top">Yabets Kifle</a>
+  <nav class="plate" aria-label="Main">
+    <a href="#harifmoments">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<nav class="lift" aria-label="Floors">
+  <a href="#contact"><b>R</b><span>Roof, contact</span></a>
+  <a href="#harifmoments"><b>3</b><span>HarifMoments</span></a>
+  <a href="#gojoline"><b>2</b><span>Gojoline</span></a>
+  <a href="#afridea"><b>1</b><span>Afridea</span></a>
+  <a href="#munich"><b>G</b><span>Munich Tech Expo</span></a>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section class="scene hero" id="top" data-key>
+    <img class="poster" src="/src/assets/poster.webp" width="1078" height="1100" alt="" fetchpriority="high">
+    <div class="panel">
+      <h1>Yabets Kifle</h1>
+      <p class="lead">I’m a frontend and full-stack developer in Addis Ababa. This building holds four products I helped build, and all of them are live. Take the stairs down.</p>
+      <p class="actions"><a class="button" href="#harifmoments">Start on floor 3</a> <a class="textlink" href="#contact">Write to me</a></p>
+    </div>
+  </section>
+
+  <section class="scene" id="harifmoments" data-key>
+    <div class="panel">
+      <img class="flat" src="/src/assets/harif.webp" width="1024" height="576" loading="lazy" alt="HarifMoments home page, with a keepsake box full of wedding photos">
+      <h2>HarifMoments</h2>
+      <p class="lead">Wedding guests scan a code, then their wishes and photos appear on the big screen. No app, no login.</p>
+      <p>I’m co-founder and lead the frontend. I built the live signboard, which updates as guests write, and exports that print at A3 and A2 without going soft.</p>
+      <p class="tools">Next.js, TypeScript, Supabase Realtime, Fabric.js</p>
+      <p><a class="button" href="https://harifmoments.com">Open harifmoments.com</a></p>
+    </div>
+  </section>
+
+  <section class="scene" id="gojoline" data-key>
+    <div class="panel">
+      <img class="flat" src="/src/assets/gojoline.webp" width="1024" height="640" loading="lazy" alt="Gojoline home page, with a box to describe your business and a phone showing the finished café site">
+      <h2>Gojoline</h2>
+      <p class="lead">A café owner describes the business in a chat, in Amharic or English, and gets a working website.</p>
+      <p>I built it alone. Each site comes with booking or order forms, sends alerts to Telegram, and paid plans go through Telebirr.</p>
+      <p class="tools">Named after the gojo, the round thatched house in this room</p>
+      <p><a class="button" href="https://gojoline.afridea.et/en">Open gojoline.afridea.et</a></p>
+    </div>
+  </section>
+
+  <section class="scene" id="afridea" data-key>
+    <div class="panel">
+      <img class="flat" src="/src/assets/afridea.webp" width="1024" height="640" loading="lazy" alt="Afridea home page, with a poll about the date of Genna">
+      <h2>Afridea</h2>
+      <p class="lead">Where Ethiopia asks each other things: rent, passports, exams, which kitfo is best.</p>
+      <p>I founded it and built all of it: questions, discussions, polls, events and place reviews, in Amharic and English.</p>
+      <p class="tools">Next.js, TypeScript, PostgreSQL on Neon, Drizzle</p>
+      <p><a class="button" href="https://afridea.et">Open afridea.et</a></p>
+    </div>
+  </section>
+
+  <section class="scene" id="munich" data-key>
+    <div class="panel">
+      <img class="flat" src="/src/assets/munich.webp" width="1024" height="640" loading="lazy" alt="Munich Tech Expo home page">
+      <h2>Munich Tech Expo</h2>
+      <p class="lead">The website of a deep tech summit in Germany, built from Addis Ababa.</p>
+      <p>I shipped its first production version as a remote intern at HOPn: more than 15 reusable components, and pages that load 15% faster than when I started. Their team has grown the site since.</p>
+      <p class="tools">React, TypeScript, Tailwind CSS, REST APIs</p>
+      <p><a class="button" href="https://munichtechexpo.com">Open munichtechexpo.com</a></p>
+    </div>
+  </section>
+
+  <div class="street" id="street">
+    <section class="also" aria-labelledby="also-h">
+      <h2 id="also-h">Smaller builds on the same street</h2>
+      <ul class="rows">
+        <li><h3><a href="https://swafri-blockchain-real-estate.vercel.app/">EstateLedger</a></h3><p>Hackathon project. Find a property on the map, then check who really owns it before you pay.</p><p class="tools">Map search, wallet proof, escrow steps</p></li>
+        <li><h3>Stock management system</h3><p>Inventory for a shop or warehouse, where staff and admins see different things.</p><p class="tools">Next.js, Prisma, PostgreSQL</p></li>
+        <li><h3>Training centre dashboard</h3><p>Freelance work. Students, courses and payments in one admin panel for more than 100 users.</p><p class="tools">React, TypeScript, Tailwind CSS</p></li>
+      </ul>
+    </section>
+
+    <section class="gates" aria-labelledby="gates-h">
+      <div>
+        <h2 id="gates-h">AI writes with me. It doesn’t sign off.</h2>
+        <p>I work with Claude Code and Cursor every day, so I built a control kit around them. The acceptance criteria are written first. Then nothing merges until it passes every gate, in this order.</p>
+      </div>
+      <ol>
+        <li>Acceptance criteria</li><li>Type check</li><li>Lint</li><li>Tests</li><li>Build</li><li>End-to-end run</li>
+      </ol>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-h">
+      <img src="/src/assets/yabets.webp" width="640" height="640" loading="lazy" alt="Yabets Kifle, arms crossed, in a white polo shirt">
+      <div>
+        <h2 id="about-h">My brother showed me HTML in Grade 8</h2>
+        <p>That was 2019. Python came next, then C, and now I mostly write TypeScript. I’m happiest when a design stops being a picture and starts answering your finger.</p>
+        <p>I’m strongest in React and Next.js, and comfortable behind them with Node.js and PostgreSQL. I build in Amharic and English, for phones and networks like the ones around me.</p>
+        <figure>
+          <blockquote><p>He took a vague vision and turned it into a polished product faster than I expected.</p></blockquote>
+          <figcaption>Elsabet Getnet, founder and project manager, HarifMoments</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="record" aria-labelledby="record-h">
+      <h2 id="record-h">Where I’ve worked and trained</h2>
+      <dl>
+        <div><dt>Afridea and Gojoline</dt><dd>Founder and builder</dd><dd>2026 to now</dd></div>
+        <div><dt>HarifMoments</dt><dd>Co-founder, frontend lead</dd><dd>2025 to now</dd></div>
+        <div><dt>HOPn, Germany</dt><dd>Frontend developer intern, remote</dd><dd>2025 to 2026</dd></div>
+        <div><dt>ALX Africa</dt><dd>Full-stack software engineering, 12 months</dd><dd>2022 to 2023</dd></div>
+        <div><dt>CPU College, Addis Ababa</dt><dd>Information technology, web and databases</dd><dd></dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="scene roof" id="contact" data-key>
+    <div class="panel">
+      <h2>The next floor is open</h2>
+      <p class="lead">In Addis you leave the steel standing on the roof, because you plan to build higher. Tell me what you want up there.</p>
+      <p class="mail"><a href="mailto:yabetskifle@gmail.com">yabetskifle@gmail.com</a></p>
+      <p class="actions"><a class="button" href="mailto:yabetskifle@gmail.com">Write an email</a> <button class="ghost" type="button" id="copy" hidden>Copy address</button></p>
+      <p role="status" id="copied"></p>
+      <ul class="links"><li><a href="https://www.linkedin.com/in/yabets-kifle/">LinkedIn</a></li><li><a href="https://github.com/jabez-abija2399">GitHub</a></li></ul>
+      <p class="tools">Addis Ababa, UTC+3. I reply in Amharic or English.</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
