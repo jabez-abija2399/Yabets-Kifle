@@ -52,7 +52,7 @@ const projects = [
     pics: [['stock-levels', 'Stock levels table: LED bulbs and jebenas are marked low, everything else in stock', 'What’s left in each warehouse. Low items come first. Sample data'], ['stock-reports', 'Reports page with revenue, spending and top categories', 'Reports, again with sample data']],
     why: ['I built it to work through a real inventory system from the database up: knowing what’s left before it runs out.'],
     built: ['Products, stock in and stock out, across several warehouses', 'Alerts when an item falls below its minimum', 'Four roles, from viewer to super admin', 'A log of every stock movement', 'Barcode scanning, and import from a spreadsheet', 'Reports on sales, spending and stock value'],
-    hard: [['A real schema', 'I modelled products, movements and users in a normalised PostgreSQL schema with Prisma.'], ['Checking on the server', 'The API validates requests and checks the user’s role.']] },
+    hard: [['A real schema', 'I modelled products, movements and users in a normalised PostgreSQL schema with Prisma.'], ['Checking on the server', 'Recording stock in or out checks the user’s role on the server, not only in the page.']] },
 ]
 mkdirSync('work', { recursive: true })
 const fig = ([f, alt, cap], first) => { const [w, h] = size(f); return `<figure><img src="/src/assets/work/${f}.webp" width="${w}" height="${h}" alt="${alt}"${first ? '' : ' loading="lazy"'}><figcaption>${cap}</figcaption></figure>` }
