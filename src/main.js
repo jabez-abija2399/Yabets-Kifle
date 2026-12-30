@@ -34,7 +34,7 @@ const copy = document.getElementById('copy'), said = document.getElementById('co
 if (navigator.clipboard) {
   copy.hidden = false
   copy.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText('yabetskifle@gmail.com'); said.textContent = 'Address copied.' }
+    try { await navigator.clipboard.writeText('yabetskifle9@gmail.com'); said.textContent = 'Address copied.' }
     catch { said.textContent = 'Your browser blocked copying. The address is written above.' }
   })
 }
