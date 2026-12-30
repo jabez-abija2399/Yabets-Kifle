@@ -18,6 +18,7 @@ Any static host works. Vercel and Netlify detect Vite by themselves.
 | `src/building.js` | Camera stops, light, scroll and pointer |
 | `src/model.js` | The building itself, drawn in code (no model files) |
 | `src/assets/*.webp` | Product screenshots, used on the screens in each room and as stills without 3D |
+| `cv/cv.html` | Source of the CV. Print it to PDF from Chrome and save as `public/Yabets-Kifle-CV.pdf` |
 
 The page is complete without 3D. The building is skipped on data-saver, 2G or no WebGL 2, jumps between still pictures under reduced motion, and draws nothing while the page is still.
 
