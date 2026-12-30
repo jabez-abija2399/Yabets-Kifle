@@ -29,7 +29,7 @@ const projects = [
     pics: [['afridea-home', 'Afridea home page with a poll and a list of open questions', 'The home page, December 2026'], ['afridea-question', 'A question on Afridea about how many months of rent a landlord can ask for, written in English and Amharic', 'One question, in both languages']],
     why: ['Which papers do I need for a passport? Can my landlord raise the rent? People in Ethiopia have these answers, but they sit in group chats where nobody can find them again.'],
     built: ['Questions, discussions and polls, with the most useful answer on top', 'Communities by topic and by city', 'Events and place reviews', 'Asking anonymously', 'The whole interface in Amharic and English'],
-    hard: [['Everything is mine to get right', 'I designed the database, the APIs and the interface, and I run the deployment. '], ['A new community starts quiet', 'It’s young, so I post questions myself, and add the source when I answer one.']] },
+    hard: [['Everything is mine to get right', 'I designed the database, the APIs and the interface, and I run the deployment. '], ['A new community starts quiet', 'It’s young: 168 posts and 59 replies by the end of December 2026. I post questions myself, and add the source when I answer one.']] },
   { slug: 'munich-tech-expo', name: 'Munich Tech Expo', bg: '#12407f', fg: '#fff',
     lead: 'The website of a deep tech summit in Germany, built from Addis Ababa.',
     role: 'Frontend developer intern at HOPn, remote', when: 'August 2025 to February 2026', stack: 'React, TypeScript, Tailwind CSS, REST APIs',
@@ -49,9 +49,9 @@ const projects = [
   { slug: 'stock-management', name: 'Stock management system', bg: '#22313b', fg: '#fff',
     lead: 'Inventory for a shop or warehouse, where staff and admins see different things.',
     role: 'Full-stack developer', when: '2025 to 2026, personal project', stack: 'Next.js, TypeScript, Prisma, PostgreSQL on Supabase',
-    pics: [],
+    pics: [['stock-levels', 'Stock levels table: LED bulbs and jebenas are marked low, everything else in stock', 'What’s left in each warehouse. Low items come first. Sample data'], ['stock-reports', 'Reports page with revenue, spending and top categories', 'Reports, again with sample data']],
     why: ['I built it to work through a real inventory system from the database up: knowing what’s left before it runs out.'],
-    built: ['Products and categories, with stock in and stock out', 'Alerts when an item runs low', 'Roles, so an admin can add and manage other admins', 'A log of every stock movement', 'A dashboard with charts'],
+    built: ['Products, stock in and stock out, across several warehouses', 'Alerts when an item falls below its minimum', 'Four roles, from viewer to super admin', 'A log of every stock movement', 'Barcode scanning, and import from a spreadsheet', 'Reports on sales, spending and stock value'],
     hard: [['A real schema', 'I modelled products, movements and users in a normalised PostgreSQL schema with Prisma.'], ['Checking on the server', 'The API validates requests and checks the user’s role.']] },
 ]
 mkdirSync('work', { recursive: true })
