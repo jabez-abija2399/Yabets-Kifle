@@ -283,7 +283,7 @@ export function build(textures, signFont) {
     world.add(shutter)
     const topY = (k + 1) * H - .4
     rooms.push({
-      glow, box: new T.Box3(new T.Vector3(-W / 2, k * H, -D / 2), new T.Vector3(W / 2, (k + 1) * H, D / 2 + .3)), screen: new T.Vector3(sx, sy, -D / 2 + .285),
+      glow, box: new T.Box3(new T.Vector3(-W / 2, k * H, -D / 2), new T.Vector3(W / 2, (k + 1) * H, D / 2 + .3)), screen, sw, sh,
       setShutter(drop) {
         const len = drop * OPEN, n = Math.min(N + 1, Math.ceil(len / sl) + 1)
         for (let i = 0; i < n; i++) shutter.setMatrixAt(i, m4.makeTranslation(0, Math.min(topY + sl, topY - len + (i + .5) * sl), D / 2 + .12))

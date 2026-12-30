@@ -14,7 +14,8 @@ Any static host works. Vercel and Netlify detect Vite by themselves.
 |---|---|
 | `index.html` | All the words and links. Edit text here. |
 | `src/style.css` | Colours, type, layout |
-| `src/main.js` | Lift buttons, copy button, decides whether 3D loads |
+| `src/main.js` | Lift buttons, copy button, gates, clock, decides whether 3D loads |
+| `src/toys.js` | The three floors you can use: wish wall, site builder, kitfo poll. Nothing typed leaves the page |
 | `src/building.js` | Camera stops, light, scroll and pointer |
 | `src/model.js` | The building itself, drawn in code (no model files) |
 | `src/assets/*.webp` | Product screenshots, used on the screens in each room and as stills without 3D |

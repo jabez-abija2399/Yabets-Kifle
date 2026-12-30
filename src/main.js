@@ -1,4 +1,5 @@
 // The page is complete without this file. It adds the lift state, the copy button and, when it can, the building.
+import { onToy } from './toys.js'
 const root = document.documentElement
 const keys = [...document.querySelectorAll('[data-key]')]
 const roof = document.getElementById('contact')
@@ -24,6 +25,7 @@ function mark() {
   const s = Math.round(story())
   const street = document.getElementById('street').getBoundingClientRect()
   const id = roofIn() > .5 ? 'contact' : street.top < innerHeight / 2 ? '' : s ? keys[s].id : ''
+  root.classList.toggle('paved', street.top < 60 && street.bottom > 60)
   root.classList.toggle('reading', street.top < innerHeight * .75 && street.bottom > innerHeight * .25)
   for (const a of lift) a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')
 }
@@ -39,6 +41,34 @@ if (navigator.clipboard) {
   })
 }
 
+// A change walks through the gates. Fail one and the rest are never reached
+{
+  const gates = [...document.querySelectorAll('#gates li')], merge = document.getElementById('merge')
+  let failed = -1
+  const buttons = gates.map((li, i) => {
+    const b = document.createElement('button'), state = document.createElement('span')
+    b.type = 'button'; b.append(li.textContent, state); li.replaceChildren(b)
+    b.addEventListener('click', () => { failed = failed === i ? -1 : i; show() })
+    return [b, state]
+  })
+  const show = () => {
+    buttons.forEach(([b, state], i) => {
+      const s = failed < 0 || i < failed ? 'passed' : i === failed ? 'failed' : 'not reached'
+      state.textContent = s; b.dataset.s = s
+    })
+    merge.textContent = failed < 0 ? 'Merged' : `Stopped at ${gates[failed].firstChild.firstChild.data.toLowerCase()}. Nothing merges.`
+    merge.classList.toggle('stop', failed >= 0)
+  }
+  document.getElementById('gates-how').hidden = false
+  show()
+}
+
+{
+  const clock = document.getElementById('clock')
+  const tell = () => { clock.textContent = `It’s ${new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Addis_Ababa' }).format()} in Addis Ababa now.` }
+  tell(); setInterval(tell, 20000)
+}
+
 // Has the reader moved by themselves yet? If not, a link such as #contact still decides the position
 let touched = false
 for (const t of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(t, () => (touched = true), { passive: true, once: true })
@@ -48,7 +78,7 @@ const thrifty = net && (net.saveData || /2g/.test(net.effectiveType || ''))
 const hasGL = (() => { try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false } })()
 if (hasGL && !thrifty) {
   (window.requestIdleCallback || setTimeout)(async () => {
-    try { (await import('./building.js')).start({ story, roofIn, keys, mark, touched: () => touched }) }
+    try { (await import('./building.js')).start({ story, roofIn, keys, mark, touched: () => touched, onToy }) }
     catch (e) { root.classList.remove('ready'); console.warn('3D view not available', e) }
   })
 }

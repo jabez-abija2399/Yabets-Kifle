@@ -63,6 +63,34 @@ h2{font-size:clamp(1rem,min(1.4rem + 1.9vw,10vw),3.1rem);overflow-wrap:break-wor
 
 @media (min-width:60.01em){.ready .scene:not(.hero,.roof) .panel{width:min(25rem,29vw)}.ready .scene:not(.hero,.roof) h2{font-size:clamp(1.9rem,3.2vw,3.4rem)}}
 
+
+/* Floors you can use */
+.toy{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;border:2px solid var(--ink);background:#fff;padding:1rem}
+.toy>label,.q{font-weight:700}
+.ask{display:flex;flex-wrap:wrap;gap:.5rem}
+.ask input{flex:1 1 min(7rem,100%);min-width:0;min-height:48px;padding:.4rem .75rem;border:2px solid #5d6f7a;border-radius:0;background:#fff;color:inherit;font:inherit}
+.toy button{min-height:48px;max-width:100%;overflow-wrap:anywhere;padding:.4rem 1rem;border:2px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-weight:650;cursor:pointer}
+.votes{display:flex;flex-wrap:wrap;gap:.5rem}
+.votes button{flex:1 1 auto;background:#fff;color:var(--ink)}
+.votes [aria-pressed=true]{background:var(--ink);color:#fff}
+.toy fieldset{min-width:0;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 1.25rem}
+.toy fieldset label{display:flex;align-items:center;gap:.5rem;min-height:44px;cursor:pointer}
+.toy [type=radio]{width:1.25rem;height:1.25rem;margin:0;accent-color:var(--taxi)}
+.toy [role=status]:empty{display:none}
+.toy button:active{transform:translateY(2px)}
+.off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (hover:hover){.toy button:hover{background:var(--taxi);border-color:var(--taxi);color:#fff}}
+
+/* The words wait beside their floor instead of scrolling past it */
+@media (min-width:60.01em){
+  .ready .scene:not(.hero,.roof){align-items:flex-start;padding-block:0}
+  .ready .scene:not(.hero,.roof) .panel{position:sticky;top:15vh;min-height:70vh;align-content:center}
+  /* The camera has stepped up to a screen, so the words get a wall of their own */
+  main::before{content:"";position:fixed;z-index:-1;inset:0 auto 0 0;width:calc(var(--edge) + min(25rem,29vw) + 1.75rem);background:var(--haze);opacity:0;pointer-events:none}
+  .stepped main::before{opacity:1}
+}
+@media (min-width:60.01em) and (max-height:46rem){.ready .scene:not(.hero,.roof) .panel{top:4.75rem;gap:.6rem}.ready .scene:not(.hero,.roof) .lead{font-size:1.125rem}}
+
 /* Stills, for visits without 3D */
 .poster{position:absolute;right:4vw;top:50svh;translate:0 -50%;width:min(56vw,92svh);height:auto}
 .ready .poster,.ready .flat{display:none}
@@ -71,17 +99,27 @@ html:not(.ready) .scene:not(.hero){min-height:0;padding-block:4rem}
 html:not(.ready) .scene:not(.hero) .panel{width:min(100%,44rem)}
 
 /* Street level: ordinary reading */
-.street{background:var(--paper);position:relative;padding:clamp(4rem,9vw,8rem) var(--edge);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(4.5rem,10vw,9rem)}
+.street{background:repeating-linear-gradient(90deg,#23292e 0 4.5rem,#f4f4f0 4.5rem 9rem) top/9rem 14px repeat-x var(--paper);position:relative;padding:clamp(4rem,9vw,8rem) var(--edge);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(4.5rem,10vw,9rem)}
 .street>*{width:min(100%,72rem);margin-inline:auto}
 .also h2{max-width:14ch;margin-bottom:2.5rem}
 .rows li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) minmax(0,4fr);gap:.5rem 2rem;padding:1.4rem 0;border-top:1px solid var(--rule)}
 h3{font-size:1.25rem;line-height:1.2;font-weight:700;font-stretch:110%}
+/* A painted kerb runs along the top; the signs become a plain bar over text */
+.paved .top{background:var(--paper);padding-bottom:.25rem;border-bottom:1px solid var(--rule)}.paved .plate{background:none}.paved .top a.plate{padding-left:0}
+.feature{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:1.5rem 3rem;align-items:end;margin-bottom:3rem}
+.feature img{width:100%;height:auto}.feature h3{font-size:clamp(1.25rem,5vw,1.75rem);overflow-wrap:anywhere}.feature p{margin-top:.75rem}
 .gates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem 4rem;align-items:end}
 .gates p{margin-top:1.25rem;max-width:34rem}
-.gates ol{counter-reset:g;display:grid}
-.gates li{counter-increment:g;background:#22313b;color:#fff;font-weight:650;padding:.8rem 1.1rem;margin-left:calc((6 - var(--n))*4%)}
-.gates li:nth-child(1){--n:6}.gates li:nth-child(2){--n:5}.gates li:nth-child(3){--n:4}.gates li:nth-child(4){--n:3}.gates li:nth-child(5){--n:2}.gates li:nth-child(6){--n:1;background:var(--lamp);color:var(--ink)}
-.gates li+li{border-top:2px solid var(--paper)}
+.gates li+li{margin-top:2px}
+.gates li,.gates li button{display:flex;flex-wrap:wrap;overflow-wrap:anywhere;justify-content:space-between;gap:0 1rem;align-items:center;width:100%;min-height:52px}
+.gates li{background:#22313b;color:#fff;font-weight:650;padding-left:1.1rem}
+.gates li:has(button){padding:0}
+.gates li button{background:#22313b;color:inherit;border:0;font:inherit;padding:.5rem 1.1rem;text-align:left;cursor:pointer}
+.gates li span{font-weight:400;color:#cfe0d6}
+.gates [data-s=failed]{background:#a3231c}.gates [data-s=failed] span{color:#fff}
+.gates [data-s="not reached"]{background:#d3dadc;color:#33454f}.gates [data-s="not reached"] span{color:#33454f}
+.merge{background:var(--lamp);color:var(--ink);font-weight:750;font-size:1.25rem;line-height:1.3;padding:1rem 1.1rem;margin-top:2px!important;max-width:none!important}
+.merge.stop{background:transparent;box-shadow:inset 0 0 0 2px #a3231c;color:#8a1b15}
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2.5rem 5rem;align-items:center;scroll-margin-top:8.5rem}
 .about img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .about p+p{margin-top:1rem}.about h2+p{margin-top:1.5rem}
@@ -109,8 +147,8 @@ html:not(.ready) .roof{background:var(--night)}
 
 @media (max-width:60em){
   .lift{display:none}
-  .top{padding:.75rem 1.25rem 0}
-  a.plate{padding:0 .75rem}nav.plate a{padding:0 .5rem}
+  .top,.paved .top{padding:.25rem clamp(.75rem,5vw,1.25rem);background:#fff;border:0;flex-wrap:nowrap}.night .top{background:var(--night)}.night .top .plate{background:none;color:#fff}
+  a.plate{padding:0}nav.plate{gap:0 clamp(.5rem,3vw,1rem);justify-content:flex-end}nav.plate a{padding:0}
   .scene{align-items:flex-end;padding:0;min-height:100vh;min-height:100svh;margin-bottom:40svh}
   .scene.hero{margin-bottom:30svh;padding-top:7.5rem}
   #munich,.roof{margin-bottom:0}
@@ -123,12 +161,13 @@ html:not(.ready) .roof{background:var(--night)}
   html:not(.ready) .scene{margin-bottom:0}
   html:not(.ready) .scene .panel{padding-top:2rem}
   html:not(.ready) .hero{padding-top:calc(min(92vw,52svh) + 5rem)}
-  .gates,.about{grid-template-columns:minmax(0,1fr)}
+  .gates,.about,.feature{grid-template-columns:minmax(0,1fr)}
   .rows li,.record dl>div{grid-template-columns:minmax(0,1fr)}
   .about img{aspect-ratio:1}
 }
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
+  main::before{transition:opacity .25s ease-out}
   #stage{transition:opacity .35s ease-out}
   .button,.ghost,.lift b{transition:background-color .12s ease-out,transform .08s ease-out}
 }

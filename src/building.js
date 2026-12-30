@@ -9,7 +9,7 @@ const mix = (a, b, t) => a + (b - a) * t
 const clamp = t => Math.min(1, Math.max(0, t))
 const ease = t => t * t * (3 - 2 * t)
 
-export async function start({ story, roofIn, keys, mark, touched }) {
+export async function start({ story, roofIn, keys, mark, touched, onToy }) {
   const root = document.documentElement, canvas = document.getElementById('stage')
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
   const roomy = matchMedia('(min-width:60.01em)') // same limit as the style sheet
@@ -59,15 +59,21 @@ export async function start({ story, roofIn, keys, mark, touched }) {
   const blend = (a, b, t) => Object.fromEntries(Object.keys(b).concat('close').map(k => [k, mix(a[k] || 0, b[k] || 0, t)]))
 
   const rest = [.3, .2, .4, .16] // how far each shutter hangs in the first view, by floor
-  const lifted = [0, 0, 0, 0], state = { px: 0, py: 0, open: 0 }
-  let hover = -1, taxiX = null, drops = []
+  const lifted = [0, 0, 0, 0], state = { px: 0, py: 0, open: 0, zoom: 0 }
+  let toy = -1, hover = -1, taxiX = null, drops = []
 
   function draw(s, r) {
     const isNight = root.classList.contains('night')
     light(isNight)
     const i = Math.min(3, Math.floor(s)), t = ease(clamp((s - i - .12) / .76))
-    const p = isNight ? blend(roofA, roofB, ease(r)) : blend(stops[i], stops[i + 1], t)
+    let p = isNight ? blend(roofA, roofB, ease(r)) : blend(stops[i], stops[i + 1], t)
+    const z = isNight || toy < 0 ? 0 : ease(state.zoom)
+    if (z) { // a floor in use: step up to its screen
+      const r = rooms[toy], c = r.screen.position
+      p = blend(p, { x: c.x, y: c.y + .02, az: toy === 2 ? .3 : .07, el: .05, w: r.sw * 1.1, h: r.sh * 1.2, close: 1 }, z)
+    }
 
+    root.classList.toggle('stepped', z > .05)
     let moved = false
     rooms.forEach((room, k) => {
       const near = isNight ? 1 : clamp(1.7 - 1.9 * Math.abs(s - (4 - k)))
@@ -81,7 +87,7 @@ export async function start({ story, roofIn, keys, mark, touched }) {
     // Fit the subject into the space the words leave free
     const wide = roomy.matches
     const vw = innerWidth, vh = canvas.clientHeight
-    const fw = wide ? .6 : p.close ? 1.17 : 1.04, fh = wide ? .94 : .5
+    const fw = mix(wide ? .6 : p.close ? 1.17 : 1.04, wide ? .56 : .96, z), fh = wide ? .94 : .5
     const tan = Math.tan(cam.fov * Math.PI / 360)
     const dist = Math.max(p.h / fh / 2 / tan, p.w / fw / 2 / tan / (vw / vh))
     const az = p.az + state.px * mix(.34, .1, p.close), el = p.el + state.py * mix(.08, .03, p.close)
@@ -113,6 +119,7 @@ export async function start({ story, roofIn, keys, mark, touched }) {
     if (n !== wasNight) { wasNight = n; now = aim; rn = ra } // hidden change of scene, no travel
     const k = calm.matches ? 1 : 1 - Math.exp(-dt / 110), k2 = calm.matches ? 1 : 1 - Math.exp(-dt / 200)
     const goals = [[aim, () => now, v => (now = v), k], [ra, () => rn, v => (rn = v), k], [ax, () => state.px, v => (state.px = v), k2], [ay, () => state.py, v => (state.py = v), k2],
+      [toy >= 0 && Math.abs(aim - (4 - toy)) < (roomy.matches ? .36 : .55) ? 1 : 0, () => state.zoom, v => (state.zoom = v), k2],
       [1, () => state.open, v => (state.open = v), calm.matches ? 1 : 1 - Math.exp(-dt / 420)], ...rooms.map((_, f) => [hover === f ? 1 : 0, () => lifted[f], v => (lifted[f] = v), k])]
     let busy = false
     for (const [to, get, set, f] of goals) { const v = get(), d = to - v; if (Math.abs(d) < .0006) set(to); else { set(v + d * f); busy = busy || !calm.matches } }
@@ -141,6 +148,13 @@ export async function start({ story, roofIn, keys, mark, touched }) {
     hover = floorAt(e); document.body.style.cursor = hover < 0 ? '' : 'pointer'; wake()
   }, { passive: true })
   addEventListener('click', e => { const f = floorAt(e); if (f >= 0) { hover = -1; document.body.style.cursor = ''; location.hash = '#' + keys[4 - f].id } })
+
+  // Somebody used a floor: its screen now shows what they made
+  onToy((k, source) => {
+    const m = rooms[k].screen.material
+    if (m.map.image !== source) { m.map = new T.CanvasTexture(source); m.map.colorSpace = T.SRGBColorSpace; m.map.anisotropy = 4 }
+    m.map.needsUpdate = true; toy = k; wake()
+  })
 
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); root.classList.remove('ready') })
   canvas.addEventListener('webglcontextrestored', () => { root.classList.add('ready'); drops = []; size() })
