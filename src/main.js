@@ -73,6 +73,15 @@ if (navigator.clipboard) {
 let touched = false
 for (const t of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(t, () => (touched = true), { passive: true, once: true })
 
+// The font and the 3D view change the height of the page after the browser has jumped to the link, so land again
+if (location.hash) {
+  const settle = new ResizeObserver(() => {
+    if (touched) return settle.disconnect()
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+  })
+  settle.observe(document.body)
+}
+
 const net = navigator.connection
 const thrifty = net && (net.saveData || /2g/.test(net.effectiveType || ''))
 const hasGL = (() => { try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false } })()
