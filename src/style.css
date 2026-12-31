@@ -122,10 +122,12 @@ h3{font-size:1.25rem;line-height:1.2;font-weight:700;font-stretch:110%}
 .merge.stop{background:transparent;box-shadow:inset 0 0 0 2px #a3231c;color:#8a1b15}
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2.5rem 5rem;align-items:center;scroll-margin-top:8.5rem}
 .about img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.about p+p{margin-top:1rem}.about h2+p{margin-top:1.5rem}
-.about figure{margin-top:2.25rem}
-.about blockquote{font-size:1.5rem;line-height:1.3;font-weight:600;text-wrap:balance}
-.about figcaption{margin-top:.75rem;color:var(--soft)}
+.about p+p,.story p+p{margin-top:1rem}.about h2+p{margin-top:1.5rem}.about .actions{margin-top:1.75rem}
+.about .big{font-size:1.25rem;line-height:1.45}
+.needs h2{max-width:20ch}.needs dl>div{padding:.9rem 0;align-items:baseline}.needs dd a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 5rem;align-items:start}
+.story blockquote{font-size:1.5rem;line-height:1.3;font-weight:600;text-wrap:balance}
+.story figcaption{margin-top:.75rem;color:var(--soft)}
 .record h2{margin-bottom:1.5rem;max-width:16ch}
 .cv{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-bottom:2.25rem}
 .record dl>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) minmax(0,4fr);gap:.15rem 2rem;padding:.9rem 0;border-top:1px solid var(--rule)}
@@ -161,9 +163,9 @@ html:not(.ready) .roof{background:var(--night)}
   html:not(.ready) .scene{margin-bottom:0}
   html:not(.ready) .scene .panel{padding-top:2rem}
   html:not(.ready) .hero{padding-top:calc(min(92vw,52svh) + 5rem)}
-  .gates,.about,.feature{grid-template-columns:minmax(0,1fr)}
+  .gates,.about,.feature,.story{grid-template-columns:minmax(0,1fr)}
   .rows li,.record dl>div{grid-template-columns:minmax(0,1fr)}
-  .about img{aspect-ratio:1}
+  .about{gap:1.5rem}.about img{aspect-ratio:3/2;object-position:50% 12%}
 }
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
